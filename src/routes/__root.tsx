@@ -78,20 +78,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Gospel Jamz 2026 | To Live Is Christ" },
+      { title: "TPH Creatives Night | 19th December, 6PM" },
       {
         name: "description",
-        content: "Youth Conference & Creative Arts Festival — 16-18 October 2026.",
+        content:
+          "A festive evening of music & arts. Saturday 19th December, 6PM, The Power House Int'l (H91 958A).",
       },
-      { name: "theme-color", content: "#000000" },
-      { property: "og:title", content: "Gospel Jamz 2026 | To Live Is Christ" },
+      { name: "theme-color", content: "#3b0a10" },
+      { property: "og:title", content: "TPH Creatives Night | 19th December, 6PM" },
       {
         property: "og:description",
-        content: "Youth Conference & Creative Arts Festival — 16-18 October 2026.",
+        content: "A festive evening of music & arts. Saturday 19th December, 6PM, H91 958A.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -102,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Kaushan+Script&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap",
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },

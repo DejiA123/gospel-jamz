@@ -2,9 +2,10 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
+import { EVENT } from "@/lib/event";
 
 const ADMIN_EMAIL = "youths.powerhouse@gmail.com";
-const FROM = "Gospel Jamz <noreply@tphcreatives.com>";
+const FROM = "TPH Creatives <noreply@tphcreatives.com>";
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/resend";
 
 const inputSchema = z.object({
@@ -57,49 +58,51 @@ async function sendEmail(to: string, subject: string, html: string) {
 }
 
 const shell = (inner: string) => `
-<div style="margin:0;padding:32px 16px;background:#000000;font-family:Arial,Helvetica,sans-serif;">
-  <div style="max-width:560px;margin:0 auto;background:#0b0b0b;border:1px solid #262626;padding:32px;">
-    <p style="margin:0 0 24px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#8b5cf6;">
-      Gospel Jamz 2026 &middot; To Live Is Christ
+<div style="margin:0;padding:32px 16px;background:#2a070c;font-family:Arial,Helvetica,sans-serif;">
+  <div style="max-width:560px;margin:0 auto;background:#4a0d14;border:1px solid #7a2a2f;border-radius:20px;padding:32px;">
+    <p style="margin:0 0 24px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#f3cf6b;">
+      ${EVENT.name} &middot; ${esc(EVENT.tagline)}
     </p>
     ${inner}
-    <p style="margin:32px 0 0;padding-top:20px;border-top:1px solid #262626;font-size:12px;color:#777777;">
-      The Power House Int&rsquo;l &middot; 16&ndash;18 October 2026 &middot; tphcreatives.com
+    <p style="margin:32px 0 0;padding-top:20px;border-top:1px solid #7a2a2f;font-size:12px;color:#d9a9a9;">
+      ${EVENT.time} &middot; ${EVENT.weekday} ${EVENT.dateLabel} &middot; The Power House Int&rsquo;l (${EVENT.eircode})
     </p>
   </div>
 </div>`;
 
 function registrantHtml(d: RegistrationInput) {
   return shell(`
-    <h1 style="margin:0 0 16px;font-size:26px;color:#ffffff;">You&rsquo;re registered, ${esc(d.full_name)}.</h1>
-    <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#cccccc;">
-      Your place at Gospel Jamz 2026 is confirmed. Three nights of worship, word and creative arts &mdash;
-      entry is free.
+    <img src="https://gospel-jamz.lovable.app${EVENT.flyer}" alt="${EVENT.name} flyer" width="496" style="display:block;width:100%;max-width:496px;border-radius:14px;margin:0 0 24px;" />
+    <h1 style="margin:0 0 16px;font-size:26px;color:#ffffff;">You&rsquo;re registered, ${esc(d.full_name)}!</h1>
+    <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#f1d9d9;">
+      You&rsquo;re on the list for ${EVENT.name}, ${esc(EVENT.tagline.toLowerCase())}.
     </p>
-    <p style="margin:0 0 8px;font-size:14px;color:#ffffff;"><strong>Days you&rsquo;re coming:</strong></p>
-    <p style="margin:0 0 20px;font-size:14px;color:#cccccc;">${esc(d.days_attending.join(" &middot; "))}</p>
-    <p style="margin:0;font-size:14px;line-height:1.6;color:#cccccc;">
-      We&rsquo;ll email the full running order closer to the date. See you in October.
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;color:#ffffff;">
+      <strong>When:</strong> ${EVENT.weekday} ${EVENT.dateLabel}, ${EVENT.time}<br />
+      <strong>Where:</strong> The Power House Int&rsquo;l, ${EVENT.eircode}
+    </p>
+    <p style="margin:0;font-size:14px;line-height:1.6;color:#f1d9d9;">
+      Bring a friend and come ready for a festive evening. See you there!
     </p>
   `);
 }
 
 function adminHtml(d: RegistrationInput) {
   const row = (label: string, value: string) =>
-    `<tr><td style="padding:6px 12px 6px 0;font-size:13px;color:#888888;">${label}</td>
+    `<tr><td style="padding:6px 12px 6px 0;font-size:13px;color:#d9a9a9;">${label}</td>
      <td style="padding:6px 0;font-size:13px;color:#ffffff;">${esc(value)}</td></tr>`;
   return shell(`
-    <h1 style="margin:0 0 16px;font-size:24px;color:#ffffff;">New registration</h1>
+    <h1 style="margin:0 0 16px;font-size:24px;color:#ffffff;">New ${EVENT.name} registration</h1>
     <table style="width:100%;border-collapse:collapse;">
       ${row("Name", d.full_name)}
       ${row("Email", d.email)}
       ${row("Phone", d.phone || "—")}
-      ${row("Days", d.days_attending.join(", "))}
+      ${row("Event", d.days_attending.join(", "))}
       ${row("Church / group", d.group_name || "—")}
       ${row("Heard from", d.heard_from || "—")}
       ${row("Notes", d.notes || "—")}
     </table>
-    <p style="margin:24px 0 0;font-size:13px;color:#cccccc;">
+    <p style="margin:24px 0 0;font-size:13px;color:#f1d9d9;">
       View everyone and download the Excel file on the organiser desk.
     </p>
   `);
@@ -142,12 +145,8 @@ export const submitRegistration = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
 
     await Promise.all([
-      sendEmail(data.email, "You're registered — Gospel Jamz 2026", registrantHtml(data)),
-      sendEmail(
-        ADMIN_EMAIL,
-        `New Gospel Jamz 2026 registration — ${data.full_name}`,
-        adminHtml(data),
-      ),
+      sendEmail(data.email, `You're in! ${EVENT.name}, ${EVENT.dateLabel}`, registrantHtml(data)),
+      sendEmail(ADMIN_EMAIL, `New ${EVENT.name} registration — ${data.full_name}`, adminHtml(data)),
     ]);
 
     return { ok: true };

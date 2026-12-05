@@ -3,15 +3,10 @@ import { z } from "zod";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { submitRegistration } from "@/lib/register.functions";
-import { CheckCircle2, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-
-const DAYS = ["Fri 16 Oct", "Sat 17 Oct", "Sun 18 Oct"];
-const DAY_TIMES: Record<string, string> = {
-  "Fri 16 Oct": "6PM",
-  "Sat 17 Oct": "12PM",
-  "Sun 18 Oct": "11AM",
-};
+import { Loader2, Sparkles } from "lucide-react";
+import { Star } from "@/components/festive/Decor";
+import { AddToCalendar } from "@/components/festive/Flyer";
+import { EVENT } from "@/lib/event";
 
 const schema = z.object({
   full_name: z.string().trim().min(2, "Please enter your name").max(120),
@@ -23,13 +18,9 @@ const schema = z.object({
 });
 
 export function RegisterForm() {
-  const [days, setDays] = useState<string[]>([...DAYS]);
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
+  const [doneName, setDoneName] = useState<string | null>(null);
   const register = useServerFn(submitRegistration);
-
-  const toggleDay = (d: string) =>
-    setDays((cur) => (cur.includes(d) ? cur.filter((x) => x !== d) : [...cur, d]));
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -47,10 +38,6 @@ export function RegisterForm() {
       toast.error(parsed.error.issues[0]?.message ?? "Please check the form");
       return;
     }
-    if (days.length === 0) {
-      toast.error("Pick at least one day you're coming");
-      return;
-    }
 
     setLoading(true);
     try {
@@ -62,11 +49,11 @@ export function RegisterForm() {
           group_name: parsed.data.group_name || null,
           heard_from: parsed.data.heard_from || null,
           notes: parsed.data.notes || null,
-          days_attending: days,
+          days_attending: [EVENT.registrationLabel],
         },
       });
-      setDone(true);
-      toast.success("You're registered. Check your email!");
+      setDoneName(parsed.data.full_name.split(" ")[0] ?? parsed.data.full_name);
+      toast.success("You're on the list. Check your email!");
     } catch {
       toast.error("Something went wrong. Please try again.");
     } finally {
@@ -74,71 +61,100 @@ export function RegisterForm() {
     }
   };
 
-  if (done) {
+  if (doneName) {
     return (
-      <div className="border border-primary bg-card p-10 text-center">
-        <CheckCircle2 className="mx-auto text-primary" size={48} />
-        <h3 className="mt-6 text-2xl">You&apos;re in.</h3>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Your spot for Gospel Jamz 2026 is booked. Keep an eye on your inbox — we&apos;ll send the
-          full running order closer to the date.
+      <div className="relative overflow-hidden rounded-3xl border border-primary/50 bg-wine/60 p-8 text-center sm:p-12">
+        {[12, 30, 70, 88].map((x, i) => (
+          <Star
+            key={x}
+            className="animate-twinkle absolute w-4 text-primary"
+            style={{ left: `${x}%`, top: `${i % 2 ? 18 : 70}%`, animationDelay: `${i * 0.4}s` }}
+          />
+        ))}
+        <p className="font-script text-5xl text-snow script-glow sm:text-6xl">
+          You&apos;re in, {doneName}!
         </p>
+        <p className="mx-auto mt-6 max-w-md text-muted-foreground">
+          YouYour seat at {EVENT.name} is saved.apos;re registered for {EVENT.name}. We&apos;ll see
+          you on {EVENT.weekday} {EVENT.dateLabel} at {EVENT.time}, {EVENT.venue} ({EVENT.eircode}).
+          A confirmation is on its way to your inbox.
+        </p>
+        <AddToCalendar className="mx-auto mt-8 max-w-xs" />
       </div>
     );
   }
 
   const field =
-    "w-full border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-hidden";
+    "peer w-full rounded-2xl border border-white/15 bg-wine/50 px-5 pt-6 pb-2.5 text-[15px] text-snow placeholder-transparent transition-colors focus:border-primary focus:bg-wine/70 focus:outline-hidden";
+  const label =
+    "pointer-events-none absolute top-2 left-5 text-[10px] font-bold uppercase tracking-[0.18em] text-primary transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-medium peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal peer-placeholder-shown:text-muted-foreground peer-focus:top-2 peer-focus:text-[10px] peer-focus:font-bold peer-focus:uppercase peer-focus:tracking-[0.18em] peer-focus:text-primary";
+
+  const Field = ({
+    name,
+    text,
+    type = "text",
+    required = false,
+    autoComplete,
+  }: {
+    name: string;
+    text: string;
+    type?: string;
+    required?: boolean;
+    autoComplete?: string;
+  }) => (
+    <label className="relative block">
+      <input
+        name={name}
+        type={type}
+        placeholder={text}
+        className={field}
+        required={required}
+        autoComplete={autoComplete}
+      />
+      <span className={label}>{text}</span>
+    </label>
+  );
 
   return (
-    <form onSubmit={onSubmit} className="space-y-7">
-      <div className="grid gap-7 sm:grid-cols-2">
-        <input name="full_name" placeholder="Full name" className={field} required />
-        <input name="email" type="email" placeholder="Email address" className={field} required />
-        <input name="phone" placeholder="Phone (optional)" className={field} />
-        <input name="group_name" placeholder="Church / group (optional)" className={field} />
+    <form onSubmit={onSubmit} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        {Field({ name: "full_name", text: "Full name", required: true, autoComplete: "name" })}
+        {Field({
+          name: "email",
+          text: "Email address",
+          type: "email",
+          required: true,
+          autoComplete: "email",
+        })}
+        {Field({ name: "phone", text: "Phone (optional)", type: "tel", autoComplete: "tel" })}
+        {Field({ name: "group_name", text: "Church / group (optional)" })}
       </div>
+      {Field({ name: "heard_from", text: "How did you hear about the night?" })}
+      <label className="relative block">
+        <textarea
+          name="notes"
+          rows={3}
+          placeholder="Bringing friends? Anything we should know?"
+          className={`${field} resize-none`}
+        />
+        <span className={label}>Bringing friends? Anything we should know?</span>
+      </label>
 
-      <div>
-        <p className="eyebrow mb-4">Days attending</p>
-        <div className="flex flex-wrap gap-3">
-          {DAYS.map((d) => {
-            const active = days.includes(d);
-            return (
-              <Button
-                type="button"
-                key={d}
-                onClick={() => toggleDay(d)}
-                aria-pressed={active}
-                className={`h-auto rounded-none border px-5 py-3 text-xs font-bold uppercase transition-colors ${
-                  active
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-transparent text-muted-foreground hover:border-primary hover:bg-transparent hover:text-foreground"
-                }`}
-              >
-                {d} <span className="ml-1 opacity-75 font-normal">({DAY_TIMES[d]})</span>
-              </Button>
-            );
-          })}
-        </div>
-      </div>
-
-      <input name="heard_from" placeholder="How did you hear about us?" className={field} />
-      <textarea
-        name="notes"
-        rows={3}
-        placeholder="Anything we should know? (accessibility, kids, dietary)"
-        className={field}
-      />
-
-      <Button
+      <button
         type="submit"
         disabled={loading}
-        className="h-auto w-full rounded-none bg-primary px-8 py-4 text-xs font-bold uppercase text-primary-foreground hover:bg-secondary sm:w-auto"
+        className="btn-gold cta-glow group mt-2 inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-full px-10 font-poster text-xl uppercase tracking-wide transition-transform hover:-translate-y-0.5 disabled:opacity-70"
       >
-        {loading && <Loader2 className="animate-spin" size={16} />}
-        Reserve my place
-      </Button>
+        {loading ? (
+          <Loader2 className="animate-spin" size={20} />
+        ) : (
+          <Sparkles size={20} className="transition-transform group-hover:rotate-12" />
+        )}
+        Register now
+      </button>
+      <p className="text-center text-xs text-muted-foreground">
+        {EVENT.weekday} {EVENT.dateLabel} · {EVENT.time} · {EVENT.venue}, {EVENT.eircode}
+      </p>
     </form>
   );
 }

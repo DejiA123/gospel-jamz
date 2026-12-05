@@ -1,11 +1,11 @@
 {
-  "name": "Gospel Jamz 2026 — To Live Is Christ",
-  "short_name": "Gospel Jamz",
-  "description": "Youth Conference & Creative Arts Festival — 16-18 October 2026.",
+  "name": "TPH Creatives Night",
+  "short_name": "Creatives Night",
+  "description": "A festive evening of music & arts. 19th December, 6PM.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#3b0a10",
+  "theme_color": "#3b0a10",
   "icons": [
     { "src": "/favicon.png", "sizes": "64x64", "type": "image/png" },
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
