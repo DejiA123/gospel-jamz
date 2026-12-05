@@ -23,7 +23,10 @@ export const Route = createFileRoute("/register")({
         content: `${EVENT.tagline}. ${EVENT.dateLabel}, ${EVENT.time}, ${EVENT.eircode}.`,
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://gospel-jamz.lovable.app/og-creatives-night.jpg" },
+      {
+        property: "og:image",
+        content: "https://gospel-jamz.lovable.app/og-creatives-night-h91p3y7.jpg",
+      },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

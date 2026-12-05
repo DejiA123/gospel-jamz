@@ -89,13 +89,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "A festive evening of music & arts. Saturday 19th December, 6PM, The Power House Int'l (H91 958A).",
+          "A festive evening of music & arts. Saturday 19th December, 6PM, The Power House Int'l (H91 P3Y7).",
       },
       { name: "theme-color", content: "#3b0a10" },
       { property: "og:title", content: "TPH Creatives Night | 19th December, 6PM" },
       {
         property: "og:description",
-        content: "A festive evening of music & arts. Saturday 19th December, 6PM, H91 958A.",
+        content: "A festive evening of music & arts. Saturday 19th December, 6PM, H91 P3Y7.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

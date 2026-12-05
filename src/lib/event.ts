@@ -9,12 +9,12 @@ export const EVENT = {
   dateShort: "19 Dec",
   time: "6PM",
   venue: "The Power House Int'l",
-  eircode: "H91 958A",
+  eircode: "H91 P3Y7",
   // Saturday 19 December 2026, 6 PM Irish time (GMT, UTC+0 in winter).
   startIso: "2026-12-19T18:00:00Z",
   // Used only for calendar invites; the evening is planned to wrap around 9 PM.
   endIso: "2026-12-19T21:00:00Z",
-  flyer: "/creatives-night.jpg",
+  flyer: "/creatives-night-h91p3y7.jpg",
   instagram: "https://www.instagram.com/tphcreatives",
   youtube: "https://www.youtube.com/@tphcreativess",
   email: "tphcreatives@gmail.com",

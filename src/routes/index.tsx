@@ -48,11 +48,17 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: `${EVENT.name}: ${EVENT.tagline}` },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://gospel-jamz.lovable.app/og-creatives-night.jpg" },
+      {
+        property: "og:image",
+        content: "https://gospel-jamz.lovable.app/og-creatives-night-h91p3y7.jpg",
+      },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "1200" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://gospel-jamz.lovable.app/og-creatives-night.jpg" },
+      {
+        name: "twitter:image",
+        content: "https://gospel-jamz.lovable.app/og-creatives-night-h91p3y7.jpg",
+      },
     ],
   }),
   component: Home,
@@ -193,7 +199,7 @@ function Home() {
           src={bauble}
           alt=""
           aria-hidden="true"
-          className="animate-sway pointer-events-none absolute top-24 right-2 z-10 w-24 [mask-image:radial-gradient(ellipse_closest-side,black_55%,transparent_100%)] sm:right-6 sm:w-32 lg:top-28 lg:right-10 lg:w-40"
+          className="animate-sway pointer-events-none absolute top-24 right-2 -z-10 w-24 [mask-image:radial-gradient(ellipse_closest-side,black_55%,transparent_100%)] sm:right-6 sm:w-32 lg:top-28 lg:right-10 lg:w-40"
         />
 
         <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-5 pt-6 pb-16 md:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:pb-24">
