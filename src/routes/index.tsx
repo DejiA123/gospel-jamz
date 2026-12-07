@@ -36,6 +36,9 @@ import voice4 from "@/assets/creatives/voice-4.webp";
 import voice5 from "@/assets/creatives/voice-5.webp";
 import worship from "@/assets/worship.jpg";
 import heroPoster from "@/assets/hero-poster.jpg";
+import nightWhen from "@/assets/night/night-when.webp";
+import nightTime from "@/assets/night/night-time.webp";
+import nightWhere from "@/assets/night/night-where.webp";
 
 const TITLE = `${EVENT.name} | ${EVENT.weekday} ${EVENT.dateLabel}, ${EVENT.time} · ${EVENT.tagline}`;
 const DESCRIPTION = `${EVENT.name}: ${EVENT.tagline}. ${EVENT.weekday} ${EVENT.dateLabel} at ${EVENT.time}, ${EVENT.venue} (${EVENT.eircode}). Register now.`;
@@ -285,23 +288,55 @@ function Home() {
 
           <div className="mt-16 grid gap-5 md:grid-cols-3">
             {[
-              { icon: CalendarDays, k: "When", v: `${EVENT.weekday}`, s: EVENT.dateLabel },
-              { icon: Clock, k: "Time", v: EVENT.time, s: "Doors open, come early" },
-              { icon: MapPin, k: "Where", v: EVENT.venue, s: `Eircode ${EVENT.eircode}` },
-            ].map(({ icon: Icon, k, v, s }, i) => (
+              {
+                icon: CalendarDays,
+                k: "When",
+                v: `${EVENT.weekday}`,
+                s: EVENT.dateLabel,
+                img: nightWhen,
+                alt: "Friends smiling together in the crowd at Gospel JAMZ",
+              },
+              {
+                icon: Clock,
+                k: "Time",
+                v: EVENT.time,
+                s: "Doors open, come early",
+                img: nightTime,
+                alt: "A speaker sharing on stage at Gospel JAMZ",
+              },
+              {
+                icon: MapPin,
+                k: "Where",
+                v: EVENT.venue,
+                s: `Eircode ${EVENT.eircode}`,
+                img: nightWhere,
+                alt: "Young people in the audience at The Power House",
+              },
+            ].map(({ icon: Icon, k, v, s, img, alt }, i) => (
               <div
                 key={k}
-                className="reveal group panel relative overflow-hidden p-8 transition-all duration-500 hover:-translate-y-2 hover:border-primary/50"
+                className="reveal group panel relative flex min-h-[22rem] flex-col overflow-hidden p-8 transition-all duration-500 hover:-translate-y-2 hover:border-primary/50"
                 style={{ ["--d" as string]: `${i * 120}ms` }}
               >
+                <img
+                  src={img}
+                  alt={alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
                 <div
                   aria-hidden="true"
-                  className="absolute -top-16 -right-16 h-40 w-40 rounded-full bg-crimson/40 blur-3xl transition-opacity group-hover:opacity-100"
+                  className="absolute inset-0 bg-linear-to-t from-wine from-20% via-wine/70 via-50% to-transparent transition-opacity duration-500 group-hover:opacity-85"
                 />
-                <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-primary/15 text-primary ring-1 ring-primary/40 transition-all group-hover:bg-primary group-hover:text-primary-foreground">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-crimson/10 mix-blend-multiply"
+                />
+                <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-wine/60 text-primary ring-1 ring-primary/50 backdrop-blur-sm transition-all group-hover:bg-primary group-hover:text-primary-foreground">
                   <Icon size={24} />
                 </span>
-                <p className="eyebrow relative mt-8">{k}</p>
+                <p className="eyebrow relative mt-auto pt-8">{k}</p>
                 <p className="relative mt-3 font-poster text-4xl uppercase leading-none text-snow">
                   {v}
                 </p>
