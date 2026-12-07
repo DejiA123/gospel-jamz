@@ -294,7 +294,7 @@ function Home() {
                 v: `${EVENT.weekday}`,
                 s: EVENT.dateLabel,
                 img: nightWhen,
-                alt: "Friends smiling together in the crowd at Gospel JAMZ",
+                alt: "Young people smiling on stage at Gospel JAMZ",
               },
               {
                 icon: Clock,
